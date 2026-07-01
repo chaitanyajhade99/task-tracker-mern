@@ -2,7 +2,7 @@
 
 > A full-stack Task Tracker web application built for the **COLL-EDGE CONNECT** Full Stack Developer Intern Assignment.
 
-**Live Demo:** [https://your-app.vercel.app](https://your-app.vercel.app)  
+**Live Demo:** [https://task-tracker-mern-ui.onrender.com](https://task-tracker-mern-ui.onrender.com)  
 **Backend API:** [https://task-tracker-mern-api.onrender.com](https://task-tracker-mern-api.onrender.com)
 
 ---
@@ -16,7 +16,7 @@
 - ✅ **MongoDB Integration** — Mongoose ODM with schema validation and indexes
 - ✅ **Responsive UI** — Mobile-first, works on all screen sizes
 - ✅ **Dynamic Updates** — No page refresh, optimistic UI updates
-- ✅ **Deployed** — Render (backend) + Vercel (frontend)
+- ✅ **Deployed** — Render (backend) + Render (frontend static site)
 
 ### Bonus
 - 🎯 **Filter & Sort** — By status, priority; sort by date/priority/title
@@ -169,12 +169,13 @@ API Health: http://localhost:5000/api/health
 5. Start command: `npm start`
 6. Add env vars: `MONGO_URI`, `CLIENT_ORIGIN`, `NODE_ENV=production`
 
-### Frontend → Vercel
+### Frontend → Render Static Site
 1. Push to GitHub
-2. Import project on [vercel.com](https://vercel.com)
-3. Root directory: `frontend`
-4. Add env var: `VITE_API_URL=https://your-backend.onrender.com/api`
-5. Deploy!
+2. Create a **Static Site** on [render.com](https://render.com)
+3. Build command: `cd frontend && npm install && npm run build`
+4. Publish directory: `frontend/dist`
+5. Add env var: `VITE_API_URL=https://task-tracker-mern-api.onrender.com/api`
+6. Deploy!
 
 ---
 
