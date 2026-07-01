@@ -97,7 +97,7 @@ const Dashboard = () => {
           aria-live="assertive"
           style={{ color: 'var(--color-danger)' }}
         >
-          <div className="empty-state__icon" style={{ background: 'var(--color-danger-dim)', color: 'var(--color-danger)' }}>
+          <div className="empty-state__icon" style={{ background: 'rgba(229, 72, 77, 0.08)', color: 'var(--color-danger)' }}>
             ⚠
           </div>
           <h2 className="empty-state__title">Unable to load tasks</h2>
@@ -134,7 +134,7 @@ const Dashboard = () => {
       ) : (
         <>
           <p
-            style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem' }}
+            style={{ fontSize: '0.8rem', color: 'var(--color-ink-subtle)', marginBottom: '1rem' }}
             aria-live="polite"
             aria-atomic="true"
           >

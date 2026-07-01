@@ -8,7 +8,6 @@ const StatsBar = ({ stats }) => {
       value: stats.total,
       icon: <LayoutDashboard size={32} />,
       className: 'stat-card--total',
-      color: 'var(--color-primary-light)',
     },
     {
       key: 'todo',
@@ -16,7 +15,6 @@ const StatsBar = ({ stats }) => {
       value: stats.todo,
       icon: <ClipboardList size={32} />,
       className: 'stat-card--todo',
-      color: 'var(--status-todo)',
     },
     {
       key: 'in-progress',
@@ -24,7 +22,6 @@ const StatsBar = ({ stats }) => {
       value: stats['in-progress'],
       icon: <Clock size={32} />,
       className: 'stat-card--progress',
-      color: 'var(--status-progress)',
     },
     {
       key: 'done',
@@ -32,13 +29,12 @@ const StatsBar = ({ stats }) => {
       value: stats.done,
       icon: <CheckCircle2 size={32} />,
       className: 'stat-card--done',
-      color: 'var(--status-done)',
     },
   ];
 
   return (
     <section className="stats-bar" aria-label="Task statistics">
-      {items.map(({ key, label, value, icon, className, color }) => (
+      {items.map(({ key, label, value, icon, className }) => (
         <div
           key={key}
           className={`stat-card ${className}`}
@@ -46,7 +42,7 @@ const StatsBar = ({ stats }) => {
           aria-label={`${label}: ${value ?? 0}`}
         >
           <div className="stat-card__label">{label}</div>
-          <div className="stat-card__value" style={{ color }}>
+          <div className="stat-card__value">
             {value ?? 0}
           </div>
           <div className="stat-card__icon" aria-hidden="true">{icon}</div>
@@ -57,3 +53,4 @@ const StatsBar = ({ stats }) => {
 };
 
 export default StatsBar;
+

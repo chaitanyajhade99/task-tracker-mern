@@ -8,10 +8,10 @@ const ConfirmDelete = ({ task, onConfirm, onCancel, isLoading }) => (
     <div className="confirm-dialog__icon" aria-hidden="true">
       <Trash2 size={22} />
     </div>
-    <h3 style={{ fontWeight: 700, fontSize: '1.1rem' }}>Delete Task?</h3>
+    <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1.1rem', letterSpacing: '-0.3px', color: 'var(--color-ink)' }}>Delete Task?</h3>
     <p className="confirm-dialog__text">
       Are you sure you want to delete{' '}
-      <strong style={{ color: 'var(--text-primary)' }}>"{task?.title}"</strong>?
+      <strong style={{ color: 'var(--color-ink)' }}>"{task?.title}"</strong>?
       <br />
       This action cannot be undone.
     </p>
@@ -38,3 +38,4 @@ const ConfirmDelete = ({ task, onConfirm, onCancel, isLoading }) => (
 );
 
 export default ConfirmDelete;
+
