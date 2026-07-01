@@ -108,7 +108,7 @@ const TaskCard = ({ task, onEdit, onDelete }) => {
             {isOverdue ? 'Overdue · ' : ''}{dueDateDisplay}
           </span>
         )}
-        <span style={{ marginLeft: 'auto', fontSize: '0.7rem', color: 'var(--color-ink-tertiary)' }}>
+        <span style={{ marginLeft: 'auto', fontSize: '0.7rem', color: 'var(--color-ink-muted)' }}>
           {format(new Date(task.createdAt), 'MMM dd')}
         </span>
       </div>

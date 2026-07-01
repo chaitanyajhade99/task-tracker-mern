@@ -134,7 +134,7 @@ const Dashboard = () => {
       ) : (
         <>
           <p
-            style={{ fontSize: '0.8rem', color: 'var(--color-ink-subtle)', marginBottom: '1rem' }}
+            style={{ fontSize: '0.8rem', color: 'var(--color-ink-muted)', marginBottom: '1rem' }}
             aria-live="polite"
             aria-atomic="true"
           >

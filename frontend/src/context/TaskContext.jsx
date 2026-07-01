@@ -65,31 +65,54 @@ export const TaskProvider = ({ children }) => {
 
   // ─── Update ─────────────────────────────────────────────────────────────────
   const editTask = useCallback(async (id, taskData) => {
+    const oldTask = tasks.find((t) => t._id === id);
     const toastId = toast.loading('Updating task...');
     try {
       const response = await api.updateTask(id, taskData);
       setTasks((prev) =>
         prev.map((t) => (t._id === id ? response.data : t))
       );
+      if (oldTask && oldTask.status !== response.data.status) {
+        setStats((prev) => ({
+          ...prev,
+          [oldTask.status]: Math.max(0, (prev[oldTask.status] || 1) - 1),
+          [response.data.status]: (prev[response.data.status] || 0) + 1,
+        }));
+      }
       toast.success('Task updated!', { id: toastId });
       return response.data;
     } catch (err) {
       toast.error(err.message || 'Failed to update task', { id: toastId });
       throw err;
     }
-  }, []);
+  }, [tasks]);
 
   // ─── Quick Status Toggle ─────────────────────────────────────────────────────
   const changeStatus = useCallback(async (id, status) => {
     const oldTask = tasks.find((t) => t._id === id);
+    if (!oldTask) return;
+    const oldStatus = oldTask.status;
+    if (oldStatus === status) return;
+
     // Optimistic update
     setTasks((prev) => prev.map((t) => (t._id === id ? { ...t, status } : t)));
+    setStats((prev) => ({
+      ...prev,
+      [oldStatus]: Math.max(0, (prev[oldStatus] || 1) - 1),
+      [status]: (prev[status] || 0) + 1,
+    }));
+
     try {
       await api.updateTaskStatus(id, status);
       toast.success(`Status → ${status}`);
     } catch (err) {
       // Rollback
       setTasks((prev) => prev.map((t) => (t._id === id ? oldTask : t)));
+      setStats((prev) => ({
+        ...prev,
+        [oldStatus]: (prev[oldStatus] || 0) + 1,
+        [status]: Math.max(0, (prev[status] || 1) - 1),
+      }));
       toast.error('Failed to update status');
     }
   }, [tasks]);
