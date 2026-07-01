@@ -20,8 +20,6 @@ const TaskForm = ({ defaultValues, onSubmit, onCancel, isLoading }) => {
       description: '',
       status: 'todo',
       priority: 'medium',
-      dueDate: '',
-      tags: '',
       ...defaultValues,
       // Format date for input[type=date]
       dueDate: defaultValues?.dueDate

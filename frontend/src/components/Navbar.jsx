@@ -1,4 +1,4 @@
-import { Sun, Moon, CheckSquare, Wifi, WifiOff } from 'lucide-react';
+import { Sun, Moon, CheckSquare } from 'lucide-react';
 import { useLocalStorage } from '../hooks/useUtils';
 import { useEffect, useState } from 'react';
 

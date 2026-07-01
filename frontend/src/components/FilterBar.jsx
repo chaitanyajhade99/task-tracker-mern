@@ -1,4 +1,4 @@
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useState } from 'react';
 import { useDebounce } from '../hooks/useUtils';
 import { useEffect } from 'react';

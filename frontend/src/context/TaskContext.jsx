@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useRef } from 'react';
+import { createContext, useContext, useState, useCallback } from 'react';
 import toast from 'react-hot-toast';
 import * as api from '../api/tasksApi';
 
@@ -18,8 +18,6 @@ export const TaskProvider = ({ children }) => {
     sort: 'createdAt',
     order: 'desc',
   });
-
-  const abortRef = useRef(null);
 
   // ─── Load Tasks ─────────────────────────────────────────────────────────────
   const loadTasks = useCallback(async (overrideFilters) => {
@@ -105,7 +103,7 @@ export const TaskProvider = ({ children }) => {
     try {
       await api.updateTaskStatus(id, status);
       toast.success(`Status → ${status}`);
-    } catch (err) {
+    } catch {
       // Rollback
       setTasks((prev) => prev.map((t) => (t._id === id ? oldTask : t)));
       setStats((prev) => ({
@@ -159,6 +157,7 @@ export const TaskProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components, react/only-export-components
 export const useTaskContext = () => {
   const ctx = useContext(TaskContext);
   if (!ctx) throw new Error('useTaskContext must be used inside <TaskProvider>');
